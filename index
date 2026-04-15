@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>CinéFinder – Recherche films & séries</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>CinéFinder</h1>
+    <p>Recherche de films et séries avec filtres par thème, acteur et année.</p>
+  </header>
+
+  <main class="app-main">
+    <section class="search-section">
+      <div class="search-bar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Titre de film ou série (ex : Inception, Breaking Bad)…"
+        />
+        <button id="searchBtn">Rechercher</button>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label for="typeFilter"><strong>Type :</strong></label>
+          <select id="typeFilter">
+            <option value="">Tous</option>
+            <option value="movie">Film</option>
+            <option value="series">Série</option>
+            <option value="episode">Épisode</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="genreFilter"><strong>Genre :</strong></label>
+          <input
+            type="text"
+            id="genreFilter"
+            placeholder="ex : Action, Drama, Comedy…"
+          />
+        </div>
+
+        <div class="filter-group">
+          <label for="actorFilter"><strong>Acteur :</strong></label>
+          <input
+            type="text"
+            id="actorFilter"
+            placeholder="ex : Leonardo DiCaprio"
+          />
+        </div>
+
+        <div class="filter-group">
+          <label for="yearSort"><strong>Tri par année :</strong></label>
+          <select id="yearSort">
+            <option value="">Aucun</option>
+            <option value="asc">Croissant</option>
+            <option value="desc">Décroissant</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <h2>Résultats</h2>
+      <div id="resultsInfo" class="results-info"></div>
+      <div id="resultsGrid" class="results-grid"></div>
+    </section>
+
+    <section class="details-section" id="detailsSection">
+      <button id="closeDetailsBtn" class="close-details">×</button>
+      <div id="detailsContent"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      Données fournies par l’API OMDb –
+      <a href="https://www.omdbapi.com/" target="_blank" rel="noreferrer">
+        omdbapi.com
+      </a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
